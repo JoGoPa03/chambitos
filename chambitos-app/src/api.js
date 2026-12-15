@@ -1,8 +1,19 @@
 import { Platform } from 'react-native';
+import Constants from 'expo-constants';
 
 const SERVIDOR_AWS = '';
-const LOCAL = Platform.OS === 'android' ? 'http://10.0.2.2:8080' : 'http://localhost:8080';
-const URL = (SERVIDOR_AWS || LOCAL) + '/api';
+
+// En el móvil con Expo Go, la API está en el mismo PC que sirve la app,
+// así que cogemos su IP de la dirección de Expo (por ejemplo 192.168.1.20:8081).
+function servidorLocal() {
+  const hostUri = Constants.expoConfig && Constants.expoConfig.hostUri;
+  if (Platform.OS !== 'web' && hostUri) {
+    return 'http://' + hostUri.split(':')[0] + ':8080';
+  }
+  return Platform.OS === 'android' ? 'http://10.0.2.2:8080' : 'http://localhost:8080';
+}
+
+const URL = (SERVIDOR_AWS || servidorLocal()) + '/api';
 
 let token = null;
 

@@ -33,6 +33,18 @@ App de horarios y reservas para **Autobuses Chambitos**. Es nuestro proyecto int
 
 O directamente haz doble clic en `arrancar.bat` (y `parar.bat` para pararlo todo).
 
+## Probarla en un móvil Android
+
+1. Instala **Expo Go** desde la Play Store (la app usa Expo SDK 58, el mismo que Expo Go).
+2. El móvil y el PC tienen que estar en la misma red Wi-Fi.
+3. Arranca MySQL y la API como arriba, y luego la app sin `--web`:
+   ```
+   cd chambitos-app
+   npx expo start
+   ```
+4. Escanea el QR desde Expo Go. La app coge sola la IP del PC para hablar con la API (puerto 8080), así que no hay que tocar `src/api.js`.
+5. Si el móvil no conecta, el cortafuegos de Windows tiene que dejar entrar los puertos 8080 y 8081 en redes privadas. Si la red no deja que los aparatos se vean (pasa en algunas redes de clase), usa `npx expo start --tunnel` o la API subida a AWS.
+
 ## Cuentas de prueba
 
 | Rol | Correo | Contraseña |
